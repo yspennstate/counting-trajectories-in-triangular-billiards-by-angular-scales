@@ -1,0 +1,1201 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\begin{document}
+
+\title[Counting trajectories in triangular billiards]{Counting trajectories in triangular billiards by angular
+scales}
+
+\author{Joshua Paik}
+\address{Independent researcher.}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG
+Research Partnership).}
+
+\date{15 December 2026}
+
+\begin{abstract}
+We bound the number $p_T(n)$ of words of $n$ side hits realized by billiard trajectories in a triangle $T$ that
+avoid the vertices. We prove that $\log(2+p_T(n))\ll(\log n)^{3/2}/\sqrt{\log\log n}$, uniformly on compact
+families of nondegenerate triangles and with no arithmetic condition on the angles. The proof sorts generalized
+diagonals by the dyadic scale of the angle they make with earlier ones, and compares directions at the two ends of
+a diagonal by lifting a graph of angle differences to the real line. The argument applies to a finite collection
+of triangles with sides identified by isometries, and so to simple polygons. We also bound the number of words
+realized as the triangle varies, and the separation of singular directions for typical triangles. The upper bound
+exceeds every fixed power of $n$. Whether $p_T(n)$ is bounded by a polynomial for every triangle remains open.
+\end{abstract}
+
+\subjclass[2020]{Primary 37C83; Secondary 37B10, 37E35}
+\keywords{Triangular billiards, word complexity, generalized diagonals}
+
+\maketitle
+
+\section{The question}\label{sec:question}
+
+A billiard trajectory in a triangle $T$ with labelled sides moves along straight lines and reflects in the sides.
+A trajectory that hits a vertex ends there. Recording the sides in the order they are hit gives a word. Let
+$p_T(n)$ be the number of words of length $n$ that occur along trajectories avoiding the vertices in both time
+directions. The question is whether for each triangle there are $C_T,D_T<\infty$ with
+\[
+p_T(n)\le C_Tn^{D_T}\qquad\text{for all }n.
+\]
+
+Words are counted through generalized diagonals. An oriented \emph{generalized diagonal} starts at a vertex,
+strictly inside the angle there, and ends at a vertex, with no vertex between. Its \emph{order} is the number of
+its reflections in open sides. The sides themselves are excluded. Let $P_n(T)$ be the number of oriented diagonals
+of order at most $n$, so that $P_0=0$ in a triangle. All logarithms without a subscript are natural. For
+sufficiently large $n$ put
+\[
+\Phi(n)=\frac{(\log n)^{3/2}}{\sqrt{\log\log n}}.
+\]
+We prove the following upper bound.
+
+\begin{theorem}\label{thm:main}
+For each compact family $\cK$ of nondegenerate triangular shapes,
+\[
+\log\Bigl(2+\sup_{T\in\cK}\bigl(P_n(T)+p_T(n)\bigr)\Bigr)\ll_{\cK}\Phi(n).
+\]
+The same estimate holds for any fixed simple polygon, with a constant depending on the polygon.
+\end{theorem}
+
+In words, the number of words of length $n$ is at most $\exp(C\Phi(n))$, which is smaller than
+$\exp((\log n)^{3/2})$. The bound is uniform in $n$ and needs no arithmetic hypothesis on the angles. It does not
+answer the question above: $\Phi(n)/\log n$ tends to infinity, so the bound exceeds every fixed power of $n$.
+Polynomial growth for every triangle remains open. For comparison, Scheglov~\cite{Sch} proves weakly exponential
+upper bounds for almost every triangle, Mamsurova~\cite{Mam} treats further families including explicit examples,
+and Krueger, Nogueira and Troubetzkoy~\cite{KNT} give polynomial growth exponents along subsequences for a
+topologically typical set of triangles.
+
+\subsection*{The idea of the proof}
+When a diagonal $AQ$ of order $m$ is drawn among the earlier diagonals from the corner $A$, it has a neighbor $AP$
+of some smaller order $p$. The segment $QP$ is then a side or a diagonal of order below $m-p$, which we call a
+connector. If $m-p$ is small, the long diagonal $AQ$ is described by the earlier diagonal $AP$ together with the
+short connector $QP$. The difficulty is that one connector can be used again and again, at many different angular
+scales. We count the scales first. Inside a gap between earlier directions we single out the cuts that arrive early
+compared with the directions at neighboring scales. For such a cut the difference of two short directions, one at
+each end, has the size of the scale, with no cancellation. The linear part of an unfolding changes this difference
+by an integer combination of a fixed list of angles, and a lifting argument on the real line bounds the number of
+scales detected this way. Cuts with very small jumps $m-p$ are handled by a second, much smaller cutoff.
+
+\subsection*{Further results}
+Sections~\ref{sec:vary}--\ref{sec:interval} are independent of the proof of Theorem~\ref{thm:main}.
+Theorem~\ref{thm:vary} bounds by $\exp(C\log^2(2n))$ the number of words of length $n$ that occur in at least one
+triangle. Theorem~\ref{thm:sep} bounds from below the least angle between singular directions of order at most $n$,
+for triangles outside a small exceptional set, and Corollary~\ref{cor:dstar} turns this into a constant in
+Theorem~\ref{thm:main}. Proposition~\ref{prop:local} counts the larger jumps in order by a tree of prefixes.
+Proposition~\ref{prop:cycle} reduces the polynomial question to cycles in a graph of gaps and to long periodic
+blocks, and Proposition~\ref{prop:iso} counts such blocks in the right isosceles triangle.
+Section~\ref{sec:interval} corrects an interval selection lemma from the literature.
+
+The companion paper~\cite{partI}, \emph{Crossing grids and the growth of billiard words}, proves that polynomial
+growth in a triangle is equivalent to a bound on the average size of complete crossing grids in a graph of gaps,
+and gives the bound of Theorem~\ref{thm:main} with an explicit second-order term, together with a smaller
+constant under an additional counting hypothesis. It does not establish the grid bound for arbitrary triangles,
+so it too leaves the polynomial question open.
+
+\section{Triangular charts and the language}\label{sec:charts}
+
+We prove the counting estimates for a slightly more general object than one triangle, because a polygon is
+handled by cutting it into triangles. A \emph{system} consists of finitely many labelled Euclidean triangles, the
+\emph{charts}. Each side is either a mirror or is paired with another side by a length-preserving identification,
+with the inverse identification for travel in the other direction. A path continues straight after the next
+triangle is placed across the crossed edge. A mirror gives the usual reflected copy. All corners are treated as
+singular, even if their total angle after the identifications would make them regular. An \emph{initial sector} is
+one specified corner of one triangle. At every crossing we record the departing triangle and side. Occurrences of
+the same triangle in a development keep their separate indices, even when their images in the plane overlap.
+
+Fix the finite pairing data. The shapes and sizes of the triangles may vary in a compact nondegenerate family
+consistent with the pairings. For a single triangle we normalize its size. Constants below may depend on this
+family and on the number $F$ of triangles. Each sector angle is bounded away from zero and from $\pi$. We use
+$P_n$ and $p(n)$ in the same sense for a system, counting every crossing of an open edge and distinguishing the
+starting sectors.
+
+\begin{lemma}\label{lem:length}
+The length of a diagonal of order $k\ge1$ lies between $ck$ and $C(k+1)$ for positive uniform constants. Sides
+have lengths uniformly bounded above and below.
+\end{lemma}
+
+\begin{proof}
+The upper bound follows from the largest diameter. For the lower bound, choose $\epsilon>0$ so small that a
+segment shorter than $\epsilon$ joining two sides inside one triangle has both endpoints at distance less than a
+third of the minimum side length from the common vertex of those sides. This is possible by the sine rule and the
+angle bounds. Consecutive flights shorter than $\epsilon$ must use the same developed vertex, since at their
+common crossing only one endpoint of that edge can be so close. The crossed edges are then radial about that
+vertex. A straight line avoiding the vertex sweeps an angle less than $\pi$ about it, and consecutive radial
+crossings are separated by at least the minimum angle. A line containing the vertex cannot cross those radial
+edges transversely at regular points. Thus a bounded number of consecutive flights always includes a flight of
+length at least $\epsilon$. This gives the lower bound up to an additive constant. The first flight from a
+corner has length at least the minimum altitude, which covers the remaining orders.
+\end{proof}
+
+The direction of a diagonal is called a \emph{cut}. Let $E_j$ be the disjoint collection, one list in each sector,
+of the cuts of order at most $j$ together with the two boundary directions of the sector. A \emph{gap} is the open
+interval between successive elements of one list. In a gap of $E_j$ the first $j+1$ crossed sides are fixed, since
+a change in that list would require a vertex hit after at most $j$ regular crossings. At stage $j+1$ at most one
+cut is inserted in each gap: in the triangle just entered, only the vertex opposite the entry side can end the
+path after exactly those crossings. In particular, two different cuts of the same order in one starting sector have
+a cut of strictly smaller order between them.
+
+\begin{lemma}\label{lem:language}
+For the coding above and $n\ge1$,
+\[
+p(n+1)-p(n)=3F+P_{n-1},\qquad p(n)=3Fn+\sum_{j=0}^{n-2}P_j.
+\]
+\end{lemma}
+
+\begin{proof}
+This is the triangle form of the language argument of Cassaigne, Hubert and Troubetzkoy~\cite{CHT}. Fix a realized
+word and unfold it. The oriented lines $aX+bY+c=0$ with tangent $(b,-a)$ that realize the word form an open convex
+cone in the three coefficients. To see this, note that an edge is crossed outwards exactly when the defining form
+has prescribed opposite strict signs at its two endpoints. These conditions together suffice, because two
+consecutive crossings are an entry to and an exit from a common triangle and are therefore in order. A finite
+transverse itinerary persists under perturbation. All further vertex hits can be avoided by avoiding the countable
+collection of conditions of passing through a developed vertex in either time direction.
+
+A word has one or two possible preceding labels, determined by the sign of the form at the corner opposite the
+first edge in the initial triangle. The two possible preceding sides give distinct labels because the side
+transition is bijective. Both signs occur exactly when the cone contains a line through that corner, by convexity
+and openness. After normalization of the convex slice, these lines form one interval of directions at the corner.
+Conversely each interval of rays with $n$ open crossings gives such a word. These intervals are precisely the gaps
+of $E_{n-1}$, so there are $3F+P_{n-1}$ words with two left extensions. Summing the excess of the number of
+extensions over one, and using $p(1)=3F$, gives both formulas.
+\end{proof}
+
+\subsection*{Simple polygons}
+For a simple polygon use a triangulation by noncrossing internal diagonals with no new vertices. Pair the
+internal sides and make the boundary sides mirrors. Every straight flight crosses a bounded number of triangles,
+since a line segment meets a convex triangle in one interval. Finite nonsingular words can be perturbed to cross
+the internal sides transversely. Erasing the internal crossings from a sufficiently long word of the system that
+begins with a boundary hit recovers the desired word as a prefix. A generalized diagonal of the polygon either
+runs along a single triangulation edge or is counted in the system with at most $C(n+1)$ crossings. More
+precisely, with $I$ internal edges,
+\[
+P^{\mathrm{poly}}_n\le 2I+P^{\mathrm{chart}}_{F(n+1)-1},\qquad
+p^{\mathrm{poly}}(n)\le p^{\mathrm{chart}}(Fn).
+\]
+Here $P^{\mathrm{poly}}_0$ may be positive. This gives the statement on polygons in Theorem~\ref{thm:main} once the
+estimate for systems is established.
+
+\section{Neighboring cuts in an unfolding}\label{sec:neighbors}
+
+A new cut is tied to its neighbors in two ways. The chord between the far ends of two neighboring cuts is a side
+or a diagonal of order below the difference of their orders. A cut whose order exceeds that of each interior
+neighbor by at least $r$ keeps other cuts away from its reversal, on the side of that chord.
+
+When a cut $AQ$ of order $m$ is inserted, choose an interior neighbor $AP$ of order $p<m$, if one exists. The
+angles and segments denoted by these letters live in the development of the gap between the two directions. Write
+$j=m-p$ for the \emph{jump}. A side has order zero when it is used as a connector. A side is never counted as an
+interior neighbor.
+
+\begin{lemma}\label{lem:chord}
+The chord $QP$ is a side or an unfolded diagonal of order strictly below $j$. It starts in the closed terminal
+triangle of $AQ$ at $Q$. Its length is between $cj$ and $Cj$.
+\end{lemma}
+
+\begin{proof}
+Number the developed triangles $T_0,\dots,T_m$ in order and their successive common edges $D_1,\dots,D_m$. Choose
+an affine equation $L_i=0$ for the line of $D_i$ with $L_i<0$ in the interior of $T_{i-1}$. Then
+$L_i(A)<0<L_i(Q)$, since $AQ$ crosses all these edges regularly and outwards. The cut $AP$ crosses the first $p$
+edges regularly and ends opposite $D_p$ in $T_p$. In particular $P$ is on $D_{p+1}$. The transversal crossings of
+$D_{p+1}$ by rays in the gap tend to $P$ as the rays approach $AP$: the two possible exit lines of $T_p$ meet at
+$P$, and neither contains $A$, since the last approach to $P$ is interior.
+
+For $i\ge p+1$ the crossing of $D_i$ cannot be earlier along an interior ray than that of $D_{p+1}$. Taking the
+limit gives $L_i(P)\le0$. Equality implies $P\in D_i$, since $L_i(A)<0$ gives transversality at the limiting
+intersection. Write $Z(t)=(1-t)P+tQ$. For $p+1\le i\le m$ there is a unique $t_i\in[0,1)$ with $L_i(Z(t_i))=0$,
+and $t_{p+1}=0$. Whenever $t_i>0$ the ray from $A$ through $Z(t_i)$ lies strictly in the gap. Its crossing of
+$D_i$ must be the point $Z(t_i)$, by uniqueness of the intersection of two lines. It crosses each later edge
+strictly farther along, so $L_l(Z(t_i))<0$ and $t_l>t_i$ for $l>i$.
+
+Consequently the zero parameters form an initial block, and the remaining parameters are strictly increasing
+interior crossings of the chord. At the end of the block $P$ is still a vertex of the triangle then entered,
+since successive edges through $P$ meet in a vertex. Between positive crossings the chord lies inside the
+intervening triangle by convexity. The same holds from the final zero to the first positive crossing, whose line
+excludes $P$, and from the last crossing to $Q$, which is opposite $D_m$. If all parameters are zero, then $P$ and
+$Q$ are vertices of $T_m$ and the chord is a side.
+
+The zero block has bounded size. The interior rays of the gap cross these consecutive radial edges regularly, so
+the angular sweep about $P$ is less than $\pi$, with successive edges separated by at least the minimum angle.
+Thus there are $j-O(1)$ positive crossings, and at most $j-1$. Lemma~\ref{lem:length} and the uniform lower bound
+for the length of any side or diagonal give the claim.
+\end{proof}
+
+Until the proof of Theorem~\ref{thm:main} is complete, all counts of cuts for an individual system refer to a
+fixed system and to orders at most $n$. Reversing a cut means reversing its entire diagonal, including its
+terminal sector. This is a bijection preserving order. For an integer $1\le r\le n$ let $\cH_r$ be the set of cuts
+for which \emph{some} interior neighbor at insertion has jump less than $r$, in the forward or in the reversed
+orientation. Write $H_r=|\cH_r|$ and $R=n/r$. In particular $H_1=0$. The notation $X\ll Y$ allows constants
+depending only on the compact family and the fixed combinatorics, and $X\asymp Y$ means $X\ll Y\ll X$.
+
+\begin{lemma}\label{lem:exclusion}
+With $AQ$, $AP$ as above, suppose $AQ\notin\cH_r$. Put
+\[
+\phi=\angle PAQ,\qquad \chi=\angle PQA.
+\]
+Then $\chi\ll R\phi$. In the sector of the reversed cut $QA$, on the side toward $QP$, there is no other cut of
+order at most $m$ at angular distance less than $c\phi/R$. In particular the exclusion radius is at least
+$c'\chi/R^2$.
+\end{lemma}
+
+\begin{proof}
+The two angles are in the starting and terminal triangles, hence uniformly below $\pi$. By the sine rule,
+\[
+\sin\chi=\frac{|AP|}{|QP|}\sin\phi\ll(n/r)\phi.
+\]
+If there is a competitor at the reverse end, choose the nearest such cut $QB$. It has order strictly below $m$,
+because at most one cut is inserted in a gap at each stage. Set $\psi=\angle AQB$. Apply Lemma~\ref{lem:chord} to
+this reverse neighboring pair. The chord from $A$ to $B$ is earlier than $AQ$ or is a side, has length at least
+$cr$, and lies in the closed starting sector at $A$. The two developments along $AQ$ agree after identifying their
+copies along that regular path, because the full sequence of regular crossings determines the placement in both
+directions. Therefore $B$ and $P$ are on the same side of the straight line $AQ$. By adjacency at $A$, including
+the case of a side,
+\[
+\phi\le\angle QAB\ll\sin\angle QAB=\frac{|QB|}{|AB|}\sin\psi\ll R\psi.
+\]
+This proves the exclusion.
+\end{proof}
+
+\begin{lemma}\label{lem:packing}
+In an angular interval of length $O(u)$ in one sector there are $O(R^3)$ cuts outside $\cH_r$ with an exclusion on
+one side of size at least $cu/R^2$ against other cuts of order no larger than their own. The side may vary.
+\end{lemma}
+
+\begin{proof}
+Separate the two choices of side and subdivide into $O(R^2)$ intervals of length strictly below the exclusion
+radius. In each, read the selected cuts toward the excluded side. The orders strictly increase. For two successive
+selected cuts, the earlier neighbor of the second toward the first has order at least that of the first, because
+no intervening cut of that or smaller order is allowed. That neighbor is interior. The second cut is outside
+$\cH_r$, so the increase is at least $r$. This leaves at most $1+R$ cuts for each subinterval and side.
+\end{proof}
+
+\section{An elementary count of angular scales}\label{sec:scales}
+
+The angles between cuts of order at most $n$ in one sector could a priori spread over arbitrarily many dyadic
+scales. They occupy only polynomially many, and the proof needs no lower bound on any single angle.
+
+Let $V_j=1+\sup P_j$, with the supremum over the chosen family. This is finite because an initial sector, a
+finite crossing word and a terminal corner determine at most one developed diagonal. A \emph{bin} is an interval
+$[2^i,2^{i+1})$ with $i\in\Z$.
+
+\begin{lemma}\label{lem:bins}
+There is a fixed integer $d$ such that, for a single system, all positive angles between directions of the same
+list of $E_n$, over all lists, occupy at most $O(n^d\log(2n))$ bins. One can take $d=2$ for triangles.
+Consequently, uniformly in the system,
+\[
+H_r\ll n^{d+3}\log(2n)\,V_r.
+\]
+\end{lemma}
+
+\begin{proof}
+Use complex coordinates in every chart. A transition used to place a neighboring chart has the form
+$z\mapsto t+\lambda z$ or $z\mapsto t+\lambda\overline{z}$ with $|\lambda|=1$. There are finitely many such maps, say
+$d$. A developed corner after at most $n$ steps is a sum of at most $n+1$ terms. Each term is a chart vertex or a
+translation constant, possibly conjugated, multiplied by a Laurent monomial in the $\lambda$'s of exponent size at
+most $n$. This follows by composing the placements and using $\overline{\lambda}=\lambda^{-1}$. For triangles one can
+put the circumcircle on the unit circle with vertices $1,z_1,z_2$. The reflection in the side with unit endpoints
+$v,w$ sends $z$ to $v+w-vw\overline{z}$. Thus just two variables suffice, with at most $2n+1$ terms. The normalization
+is uniform on compact families of shapes.
+
+For two directions from $A$ ending at developed vertices $P,Q$ put
+\[
+U=\overline{(P-A)}\,(Q-A)-(P-A)\,\overline{(Q-A)}
+=2i\,\im\bigl(\overline{(P-A)}\,(Q-A)\bigr),
+\]
+where the bar is complex conjugation. In real terms, $U$ is $2i$ times the determinant of the $2\times2$ matrix
+whose columns are the vectors $P-A$ and $Q-A$: if $P-A=p_1+ip_2$ and $Q-A=q_1+iq_2$, then
+$U=2i(p_1q_2-p_2q_1)$. For a side, use the adjacent corner as its endpoint. For a fixed
+system each $U$ is an integer linear combination of a common list of $D=O(n^d)$ complex numbers, with sum of
+absolute values of the coefficients $O(n^2)$. Products of two members of a fixed finite list of constants change
+$D$ only by a fixed factor. If $\phi$ is the positive angular difference of the two directions, then
+\[
+c\phi\le|U|=2|AP||AQ|\sin\phi\le Cn^2\phi.
+\]
+Here again the sector angle is uniformly below $\pi$.
+
+List the occupied bins in increasing order and take every $J$th one, for a sufficiently large $J=O(\log(2n))$.
+One value of $U$ in each chosen bin gives a sequence whose successive moduli have ratio greater than $2n$.
+If there are $q$ evaluations, their $(n+1)^q$ sums with coefficients from $0$ through $n$ are all distinct, since
+the largest term in which two sums differ dominates the rest. The integer vectors representing these sums in the
+common list have each coordinate bounded in modulus by $Cqn^3$. Hence
+\[
+(n+1)^q\le(1+Cqn^3)^D.
+\]
+This implies $q=O(D)$: test $q=(d+6)D$ for large $n$ and use that $\log(1+Cqn^3)/q$ decreases in $q$. No lower
+bound on an individual nonzero evaluation has been used.
+
+For a cut in $\cH_r$, orient it so that it has a forward jump below $r$, at a cost of a factor at most two in
+the count. Its reversed direction lies at angle $\chi$ from a connector in $E_r$. For each connector and bin
+$u\le\chi<2u$, apply Lemmas~\ref{lem:exclusion} and~\ref{lem:packing} with threshold \emph{one}. This costs
+$O(n^3)$, since the directions lie within $2u$ of the connector. Multiply by the number of bins and by the
+$O(V_r)$ choices of connector.
+\end{proof}
+
+\subsection*{Using both ends of a connector}
+Here and below take $1\le r<B$ with $2B<n$. All statements on insertions refer to the moment at which the
+indicated cut is inserted. We will use pairs $AQ$, $AP$ with
+\[
+m>2B,\qquad j=m-p<B,\qquad AQ,AP\notin\cH_r.
+\]
+Then $r\le j<B$ and $p>m/2$. By the sine rule,
+\begin{equation}\label{eq:sine}
+\phi\asymp(j/m)\chi.
+\end{equation}
+
+\begin{lemma}\label{lem:twoended}
+Fix the connector $QP$ in its sector, including the choice of boundary direction when it is a side. Among the
+above pairs, the number with $a\le j<2a$ and $u\le\chi<2u$ is $O(Rn/a)$, for $R=n/r$.
+\end{lemma}
+
+\begin{proof}
+We first justify a common placement of the triangles $QPA$. To avoid reflection boundaries use two copies of each
+chart. Pair each mirror with its mate in the opposite copy, and lift each ordinary transition to the two copies,
+using the sign of its linear part to switch copies when necessary. This gives an oriented flat surface away from
+the corners. Keep all corners marked and deleted, taking their limits in the metric completion.
+
+Each open Euclidean triangle $QPA$ maps locally isometrically to the regular surface and extends regularly across
+its open sides. To see this, note that a ray from $A$ to an open chord point is in the insertion gap. The first
+$p$ crossed lines have both $P$ and $Q$ strictly on their outgoing side, and on the remaining lines the sign of
+$L_i(Z(t))$ is the sign of $t-t_i$, in the notation of Lemma~\ref{lem:chord}. Thus the ray reaches the chord point
+in the indicated closed tile, by convexity between crossings. Unfolding gives consistent maps across the open
+edges. This also covers the case where the chord is a side. The map is distance nonincreasing on the convex
+interior, by taking straight segments, and extends continuously to the corners with marked images. No global
+injectivity of this map is required.
+
+Place $QP$ in a common plane, starting in the same copy of the terminal tile at $Q$. Separate the two sides of
+its line and the possibilities for the zero block at $P$ in Lemma~\ref{lem:chord}. There are boundedly many, since
+the length of the block is bounded and the system is finite. In each class $j$ is fixed, as the number of regular
+crossings of $QP$ plus the size of this block. The sectors at both ends, including the sector of $PA$ at $P$, are
+fixed.
+
+Two such triangles on the same side agree as maps on the intersection of their interiors. The intersection is
+convex and the maps agree on an open patch near $Q$ in the common tile. Agreement extends throughout the
+intersection by continuation in flat coordinates, and hence to its closure by continuity. If both base angles of
+one triangle were at most those of the other, its apex would be in the other closed triangle. A marked corner
+cannot map to a regular point there, and coincident apices give the same reversed cut and the same pair. Hence in
+increasing order of $\chi$ the other base angle $\beta=\angle QPA$ strictly decreases. The combined variation is
+$O(u)$, since $\pi-\beta=\chi+\phi\ll u$ by~\eqref{eq:sine}.
+
+At $Q$ a competitor toward $P$ of order at most $m$ is at distance at least $c\phi/R$ from $QA$ by
+Lemma~\ref{lem:exclusion}. At $P$, the direction $PQ$ need not lie in the sector of $PA$. Moving toward $Q$ means
+moving to the side of the line $PA$ containing $Q$, within the fixed sector. The rays $PA$ are on one side of
+$PQ$, so decreasing $\beta$ moves in this direction. The same bound holds toward $Q$ for competitors of order at
+most $p$ to $PA$. For the nearest such competitor, the strip based at $P$ gives a chord from $A$ of length at
+least $cr$ on the side toward $AQ$. Its direction is earlier than $AP$ or is a side, and so is at least $\phi$
+from $AP$ by adjacency at order $m$. The same sine rule gives the bound.
+
+For consecutive pairs $i,i+1$ in increasing $\chi$, if $m_i\le m_{i+1}$ test at $Q$ for the second. Otherwise
+$p_i>p_{i+1}$ and we test at $P$ for the first. In either case the other ray is on the indicated side, so the
+variation used is at least $cau/(Rn)$ by~\eqref{eq:sine}. This proves the lemma.
+\end{proof}
+
+In counting pairs with $m>2B$ and $j<B$ we may discard those with either member in $\cH_r$, at total cost
+$O(RH_r)$. Each later member has at most two neighbors. For a fixed earlier member, on either side the surviving
+attachments with later member outside $\cH_r$ have orders increasing in steps of at least $r$: after one
+attachment, the opposite boundary of the gap abutting the fixed member has at least the order of that attachment,
+and every further replacement can only raise this order.
+
+\section{Counting two short directions in different charts}\label{sec:lift}
+
+The following elementary estimate lets us compare a direction at one end of a long diagonal with a direction at
+the other end. The two directions can be in different charts, and we do not count separately for each possible
+rotation of the terminal chart.
+
+\begin{lemma}\label{lem:graph}
+Let a bipartite multigraph have $M\ge1$ vertices in total, with a real number $x_v$ at each vertex. Suppose each
+edge $vw$ has length
+\[
+z_{vw}=|x_v-x_w+h_{vw}\cdot\omega|>0,\qquad h_{vw}\in\Z^l,\qquad \|h_{vw}\|_\infty\le D,
+\]
+where $\omega\in\R^l$ is fixed and $D\ge1$ is integral. If in every dyadic bin of lengths the degree at each
+vertex $v$ is at most $\Delta_v$, then the number of edges is $O_l\bigl(\log(2DM)\sum_v\Delta_v\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Replace each vertex by the labelled copies at $x_v+k\cdot\omega$ with $\|k\|_\infty\le2D$. Coincident points
+keep separate labels. For each original edge use the $(2D+1)^l$ edges between the copies with index $k+h_{vw}$ on
+the first side and $k$ on the second, $\|k\|_\infty\le D$. Each lifted copy still has degree at most $\Delta_v$
+in each bin.
+
+For an edge of length in $[u,2u)$ the two closed balls of radius $u/4$ about its endpoints are disjoint, and both
+lie in either ball of radius $4u$. Charge the edge to the endpoint with fewer labels in its smaller ball,
+breaking ties arbitrarily. The count there at least doubles in passing from radius $u/4$ to $4u$. In each residue
+class of bin indices modulo four the corresponding radial intervals have disjoint interiors. Thus one point is
+charged in at most $O_l(\log(2DM))$ bins, and at most $\Delta_v$ times in each. Sum over the $M(4D+1)^l$ points
+and divide by the number of copies of each edge.
+\end{proof}
+
+\section{First arrivals in angular bins}\label{sec:arrivals}
+
+We now bound the number of occupied bins, before bounding the number of cuts inside them. When the order
+threshold rises by $B$, the new bins are paid for by the old bins, by the first arrivals in old gaps, and by
+certain later arrivals called witnesses (Lemma~\ref{lem:step}). The witnesses are counted with the graph of
+Lemma~\ref{lem:graph} (Lemma~\ref{lem:witness}).
+
+Fix integers $1\le r<B$ with $2B<n$, and keep $R=n/r$. For every gap of $E_B$ make two lists, measuring the
+angular distance separately from the two endpoints. Each list uses the whole open gap. Let $G$ be the number of
+lists, so $G\ll V_B$. Let $N_t$ be the number of dyadic bins of these angular distances occupied by cuts through
+order $t$, counted separately in every list.
+
+\begin{lemma}\label{lem:doubling}
+For each system,
+\[
+1+P_n\ll2^{\lceil n/B\rceil}(1+H_B).
+\]
+\end{lemma}
+
+\begin{proof}
+Increase the order threshold from zero in intervals of $B$ consecutive orders, truncating the last interval. In
+each previously existing gap only the first new cut can avoid $\cH_B$: all later arrivals there have, as an
+insertion neighbor, an interior predecessor from the same interval. Thus at each step the number of gaps at most
+doubles, plus the new exceptional count. Iterate from the $3F$ initial gaps.
+\end{proof}
+
+Consider one interval of orders $(t,\min(t+B,n)]$ with $t\ge2B$. For each gap of $E_t$ with arrivals in this
+interval distinguish its first arrival. For every other arrival $x=AQ$ of order $m$ choose one earlier neighbor
+$y=AP$ in the same gap, of order $p>t$. Such a neighbor exists since an earlier arrival is present there. Fix
+either endpoint $e$ of the gap of $E_B$ containing them. In the angular coordinate measured from $e$ write
+\[
+\delta=|x-e|,\qquad \delta'=|y-e|,\qquad j=m-p,\qquad \phi=|\delta-\delta'|,\qquad \chi=\angle PQA.
+\]
+We have $1\le j<B$. The connector $QP$ belongs to $E_B$ in the terminal sector. The sine rule
+estimate~\eqref{eq:sine} still applies, with $m\asymp t$, independently of membership in $\cH_r$.
+
+For this endpoint call the arrival a \emph{witness} if
+\begin{equation}\label{eq:witness}
+\chi\ge2\delta\qquad\text{or}\qquad\delta'\le\delta/2.
+\end{equation}
+Keep one witness for every bin of $\delta$ that contains a witness in the given list and order interval. Let
+$J_t$ be the number of witnesses kept, over all lists.
+
+\begin{lemma}\label{lem:step}
+Writing $t'=\min(t+B,n)$, one has
+\[
+N_{t'}\ll N_t+G+J_t.
+\]
+\end{lemma}
+
+\begin{proof}
+In each list the old cuts occur in nondecreasing order of their bin index when read away from the chosen
+endpoint. A first arrival between two old cuts in the same bin creates no new bin. Across all lists there are at
+most $N_t+G$ remaining positions for first arrivals, including the two end gaps of each nonempty list and the
+undivided gaps of empty lists.
+
+From any other arrival which is not a witness, descend to its chosen earlier neighbor. By~\eqref{eq:sine} and
+the failure of~\eqref{eq:witness},
+\[
+|\log\delta-\log\delta'|\le2\phi/\delta\ll j/t.
+\]
+All descents stay in the same old gap, and the jumps telescope to at most $B$. On reaching a first arrival or a
+witness, the total logarithmic displacement is therefore uniformly bounded. Only the bin of a stopping witness
+matters, so the kept representative suffices. This bounds the number of possible original bin indices for each
+stopping bin by an absolute constant of the family, independently of the number of descendants. Adding the old
+bins proves the assertion.
+\end{proof}
+
+For the rest of the proof put $L=\log(2n)$, $W=n/B$, and set
+\[
+S_B=V_{2B}+\sum_{\substack{a\le B\\ a=1,2,4,\dots}}(n/a)V_{2a}.
+\]
+We have $\log(2nV_n)\ll L^2$: choosing $B=\lfloor n/4\rfloor$ in Lemmas~\ref{lem:doubling} and~\ref{lem:bins}
+gives $V_n\ll n^{d+3}LV_{\lfloor n/4\rfloor}$, and one iterates.
+
+\begin{lemma}\label{lem:witness}
+Summing over the consecutive intervals starting at $t=2B,3B,\dots$,
+\[
+\sum_tJ_t\ll R(H_r+L^3S_B).
+\]
+\end{lemma}
+
+\begin{proof}
+A cut appears in at most two lists. Remove the witnesses with $AQ$ or $AP$ in $\cH_r$, at cost $O(RH_r)$ by the
+observation after Lemma~\ref{lem:twoended}. Lift the whole initial sector to one real interval of length less
+than $\pi$. In this chart compare the reference direction $e$ with the negative of the developed direction $QP$.
+Choose the lift of the latter whose distance from $x$ is $\chi$. Let $z$ be its distance from $e$ on this real
+angular line. We claim
+\begin{equation}\label{eq:detect}
+z\asymp\chi,\qquad\delta\ll z,\qquad\phi\gg z/R.
+\end{equation}
+If $\chi\ge2\delta$, the first two comparisons follow from the triangle inequality. Otherwise
+$\delta'\le\delta/2$, so $\phi\ge\delta/2$ and $\chi\gg\delta$ by~\eqref{eq:sine}. The negative connector points
+to the side of $x$ opposite $y$, since
+\[
+\det(Q-A,Q-P)=-\det(Q-A,P-A).
+\]
+Thus $z=\delta+\chi$ in this case. The last comparison follows from~\eqref{eq:sine} and $j\ge r$.
+
+Join the labelled direction $e$ to the labelled connector direction $QP$. On the connector part use separate
+copies for each dyadic group $a\le j<2a$. This gives $O(V_B)$ reference vertices and $O(V_{2a})$ connector
+vertices for group $a$. At scale $u\le z<2u$ the connector degree in this group is $O(Rn/a)$ by
+Lemma~\ref{lem:twoended}, since $\chi\asymp u$. The two list choices give bounded multiplicity.
+
+For fixed $e$ the selected cuts lie within $O(u)$ of $e$, and $\phi\ge cu/R$. In one list the part with
+$\delta\ge cu/(2R)$ costs $O(\log(2R))$ per order interval, by the choice of one representative for each bin.
+For $\delta<cu/(2R)$ the chosen neighbor must point farther from $e$. All such cuts, across all intervals, are in
+an interval shorter than their outward exclusions. Their orders increase in steps of at least $r$ with $\delta$,
+by the proof of Lemma~\ref{lem:packing}. Hence the degree at $e$ is $O(W\log(2R)+R)=O(RL)$ over both adjacent
+gaps.
+
+To apply Lemma~\ref{lem:graph} fix bounded real lifts of the original directions in each chart. Every transition
+acts on direction angles by $\theta\mapsto\pm\theta+\omega_i$ modulo $2\pi$, with one constant for each
+transition. In a development of at most $n$ steps the rotation term is an integer combination of these constants
+with coefficients of size $O(n)$. Include $\pi$ among the constants, for the negative direction and for the whole
+turns selecting the real lift. Only $O(n)$ turns can be needed, because the individual constants can be chosen
+bounded. Split the graph by the two signs of the composed linear part, signing the coordinates of the second part
+accordingly. This gives exactly the form of Lemma~\ref{lem:graph} with $D=O(n)$ and $M\ll LV_B$. The sum of the
+degree bounds is $O(RLS_B)$, and $\log(2DM)\ll L^2$. This proves the claim.
+\end{proof}
+
+\section{Short jumps at both insertions}\label{sec:both}
+
+A cut that is not a first arrival has a short jump in the forward orientation. Applying this to the reversed cut
+as well leaves only the cuts with a short jump at both ends, which see two connectors at once.
+
+Let $M_B$ be the number of oriented cuts of orders $2B<m\le n$ having an interior neighbor of jump less than $B$
+at insertion in \emph{each} of the two orientations. We have
+\begin{equation}\label{eq:both}
+1+P_n\ll\exp(CW)(V_{2B}+M_B).
+\end{equation}
+To see this, note that in each interval of $B$ consecutive orders after $2B$, any cut lacking a short forward
+jump is a first arrival in its old gap. By reversal there are at most as many cuts lacking a short reverse jump
+as there are old gaps. Thus the number of gaps at most triples, plus the new contribution to $M_B$.
+Iteration proves~\eqref{eq:both}.
+
+\begin{lemma}\label{lem:MB}
+One has
+\[
+M_B\ll RH_r+R^2L^2V_B+WRN_n.
+\]
+\end{lemma}
+
+\begin{proof}
+For a cut $AQ$ counted in $M_B$, choose one pair of short neighbors $AP$ and $QC$ at the respective insertions,
+with jumps below $B$. In the common development along $AQ$, prefer a pair with $P,C$ on the same side of the line
+$AQ$ whenever possible. Make this choice once, before any deletion. Discard the triples with any of the three cuts
+in $\cH_r$, at cost $O(RH_r)$ by the observation following Lemma~\ref{lem:twoended}, applied in each orientation.
+Besides $\phi,\chi$ let
+\[
+\psi=\angle CQA,\qquad\eta=\angle CAQ.
+\]
+The two connectors are $QP$ and $AC$. By~\eqref{eq:sine} in both directions,
+\[
+\chi/R\ll\phi\ll\chi,\qquad\eta/R\ll\psi\ll\eta.
+\]
+
+\emph{Pairs whose angle difference detects the scale.} Use real lifts of the negative direction of $QP$ and of
+the direction of $AC$ about $AQ$, as in Lemma~\ref{lem:witness}. For a same-side pair the absolute difference of
+the lifts is $z=\chi+\eta$, by the determinant sign used there. For an opposite-side pair it is
+$z=|\chi-\eta|$. Include here all same-side pairs and the opposite-side pairs with $\chi/\eta$ outside $[1/2,2]$.
+Thus $z\asymp\max(\chi,\eta)$.
+
+Join the two connector directions, in two copies of $E_B$, by an edge of length $z$. For $u\le z<2u$, fix $QP$.
+When $\chi\ge\eta$, we have $\chi\asymp u$. The proof of Lemma~\ref{lem:twoended} gives $O(R^2)$ entries, since
+$j\ge r$ and $j$ is fixed within each of the boundedly many terminal classes for this connector. When
+$\chi<\eta$, all reversed directions lie within $O(u)$ of $QP$ and have an actual insertion gap $\psi\gg u/R$
+toward $QC$. Subdivide this neighborhood into $O(R)$ intervals shorter than this gap. As in
+Lemma~\ref{lem:packing} there are $O(R)$ cuts for each interval and side. This proves the same degree bound.
+Reversing the argument gives this bound also at $AC$. The signed lifts are of the form in Lemma~\ref{lem:graph},
+exactly as for the witnesses. Thus these pairs cost $O(R^2L^2V_B)$.
+
+\emph{Opposite sides with comparable angles.} The actual insertion gap at $Q$ toward $QC$ is $\psi\gg\chi/R$. On
+the other side, toward $QP$, a nearest competitor of order at most $m$, if present, must have jump at least $B$.
+Otherwise it would give a same-side choice with $AP$. In the proof of Lemma~\ref{lem:exclusion} its connector
+length is therefore at least $cB$. Thus on this side too there is an exclusion, of radius at least
+$c'\phi/W\gg\chi/(WR)$. If no competitor is present the exclusion is automatic. In both directions the exclusion
+applies through order $m$.
+
+For the reversed cut $QA$ take a nearer endpoint of its gap in $E_B$. Its distance from that endpoint is at most
+$\chi$, because $QP$ is in $E_B$. In an occupied bin $[u,2u)$ of this list, all such cuts are separated by at
+least $cu/(WR)$, testing at the later order and using both sides of the exclusion. This costs $O(WR)$ for each
+bin. Summing proves the lemma.
+\end{proof}
+
+\section{The two cutoffs}\label{sec:cutoffs}
+
+The estimates so far combine into a recurrence for $V_n$ with three free cutoffs $s<r<B$. Choosing them close to
+$n$, at three different rates, closes an induction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Initially $N_{2B}\le2P_{2B}$. Iterating Lemma~\ref{lem:step} and using Lemma~\ref{lem:witness} yields
+\[
+N_n\ll\exp(CW)\,R\bigl(H_r+L^3S_B\bigr).
+\]
+Apply~\eqref{eq:both} and Lemma~\ref{lem:MB}, absorbing factors of $W$ in the exponential. For the small jumps,
+repeat the last argument of Lemma~\ref{lem:bins}, discarding the cuts in $\cH_s$ before packing and using
+threshold $s$ on the others. For $1\le s<r$ this gives
+\[
+H_r\ll n^{d+3}LV_s+(n/s)^3n^dLV_r.
+\]
+Taking the supremum, we obtain
+\begin{equation}\label{eq:recurrence}
+V_n\le\exp(CW)\,R^2L^3\Bigl(n^{d+3}V_s+(n/s)^3n^dV_r+S_B\Bigr).
+\end{equation}
+
+For the asymptotics write $L=\log n$ instead of $\log(2n)$, adjusting the constant in~\eqref{eq:recurrence}, and
+$\ell=\log L$. Choose $K>0$ such that $D=3K/2$ satisfies $D^2>4d$, and choose $z$ and $w$ with
+\[
+d/D<z<D/4,\qquad w>\max\bigl(z,(d+3)/D\bigr).
+\]
+For all sufficiently large $n$ take
+\[
+B=\lfloor n/\sqrt L\rfloor,\qquad r=\lfloor ne^{-z\sqrt{L\ell}}\rfloor,\qquad
+s=\lfloor ne^{-w\sqrt{L\ell}}\rfloor.
+\]
+All cutoffs tend to infinity and $1\le s<r<B<n/2$. We induct on $V_n\le C_0F_*(n)$ with
+$F_*(n)=\exp(K\Phi(n))$ for large $n$. The ratio $F_*(x)/x^2$ is eventually increasing, so extend $F_*$
+positively to smaller orders with this ratio nondecreasing. The inductive bounds through $2B$ give
+\[
+S_B\le C_0F_*(2B)\Bigl(1+\sum_{a\le B\ \mathrm{dyadic}}(n/a)(a/B)^2\Bigr)\ll C_0WF_*(2B).
+\]
+The derivative of $Kx^{3/2}/\sqrt{\log x}$ is $(D+o(1))\sqrt{x/\log x}$. Throughout the interval $[\log s,L]$
+this is $(D+o(1))\sqrt{L/\ell}$. Thus
+\[
+K(\Phi(n)-\Phi(r))=(Dz+o(1))L,\qquad K(\Phi(n)-\Phi(2B))=(D/2+o(1))\sqrt{L\ell}.
+\]
+The corresponding difference at $s$ is $(Dw+o(1))L$. After division by the inductive bound at $n$, the three
+terms of the refined recurrence have logarithms bounded above respectively by
+\[
+(d+3-Dw+o(1))L,\qquad(d-Dz+o(1))L,\qquad(2z-D/2+o(1))\sqrt{L\ell}.
+\]
+Here $n/B=O(\sqrt L)$ and $\log R=(z+o(1))\sqrt{L\ell}$. All three terms tend to zero. This closes the induction
+after increasing $C_0$ for finitely many initial orders. Lemma~\ref{lem:language} and the polygon reduction of
+Section~\ref{sec:charts} finish the proof.
+\end{proof}
+
+For triangles take $d=2$, use $p(n)\le n(3+P_n)$, and let $K$ decrease to $4\sqrt2/3$. This gives
+\[
+\limsup_{n\to\infty}\frac{\log\bigl(2+\sup_{T\in\cK}(P_n(T)+p_T(n))\bigr)}{\Phi(n)}\le\frac{4\sqrt2}{3}.
+\]
+The factor $\exp(Cn/B)$ in~\eqref{eq:recurrence} pays for the possible repeated subdivision of the gaps. It comes
+from counting first arrivals in every interval of $B$ orders. Removing the logarithm in the graph count alone
+would leave this cost and the factor $n^{d+3}$ from very small jumps.
+
+\section{Words realized as the triangle varies}\label{sec:vary}
+
+Here the labels are fixed and the shapes may approach degeneracy. A word is counted once even if many shapes
+admit it. The count is by polynomial sign conditions in the shape and the direction.
+
+\begin{theorem}\label{thm:vary}
+Let $W(n)$ be the number of side words of length $n$ occurring in at least one nondegenerate triangle. For an
+absolute constant $C$,
+\[
+W(n)\le\exp\bigl(C\log^2(2n)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Write the vertices on the unit circle as $1,z_1,z_2$ in positive order, using a reflection if necessary. For a
+unit velocity $U$ just before the first hit, denote by $\cL_k(T,U)$ the language of length $k$ with this
+velocity. One has
+\begin{equation}\label{eq:direction}
+|\cL_k(T,U)|\le3+3\sum_{j=1}^{k-1}(2j+1)^2.
+\end{equation}
+To prove this, note that every nonempty prefix has at most two children. If both occur, the interval of offsets
+of lines with that prefix contains an offset hitting the opposite vertex of the current tile, by interpolation
+between the two signs at the vertex. The first $j$ crossings are regular. The physical velocity after $j$
+reflections is of the form
+\[
+(-1)^jU^{(-1)^j}z_1^az_2^b,\qquad|a|,|b|\le j,
+\]
+since the velocity reflection in the chord $vw$ is $U\mapsto-vw\overline{U}$. The terminal vertex and that velocity
+determine the prefix by tracing back through the $j$ crossings, since the reversed ray starts strictly inside the
+terminal corner. Counting the possible splits at each depth gives~\eqref{eq:direction}. Perturbation of the
+offset alone suffices to extend any transverse word to a nonsingular line of the same direction.
+
+Fix a dyadic target $N$. At each dyadic $k\le N$ group the triples $(z_1,z_2,u)$ of shape and unit velocity by
+the tuple of all languages $\cL_k(T,U)$ at the formal velocities
+\[
+U=\epsilon u^\epsilon z_1^az_2^b,\qquad\epsilon=\pm1,\qquad|a|,|b|\le N-k.
+\]
+The indices are retained even when velocities coincide. At scale $2k$ any prefix of length $k$ sends its starting
+index to a scale-$k$ index determined by the prefix, because each exponent is negated and increased by zero or
+one at a reflection. Hence within a single scale-$k$ class only $O(k^6)$ candidate doubled words for each
+starting index need testing, by~\eqref{eq:direction} applied to the two known half-languages.
+
+For a candidate word with no immediate repetition, order each developed edge $a_ib_i$ counterclockwise around its
+departing tile. The offset of the oriented line must lie strictly between $\max_i\det(U,a_i)$ and
+$\min_i\det(U,b_i)$, in this order. These strict inequalities suffice, by the argument in
+Lemma~\ref{lem:language}. Compare every lower bound with every upper bound. The $O(k^2)$ resulting expressions
+have Laurent frequencies $O(N)$ in $z_1,z_2,u$, by the reflection formula of Lemma~\ref{lem:bins}. Use finitely
+many charts $z=\pm(1+it)/(1-it)$, $-1\le t\le1$, for each unit variable. Clearing the positive denominators gives
+real polynomial sign tests of degree $O(N)$ in three real variables. Over the $O(N^2)$ starting indices the total
+degree is bounded by a fixed polynomial in $N$.
+
+We recall why real polynomials in fixed dimension with total summed degree $D_0$ have at most $(2+D_0)^{O(1)}$
+joint sign patterns. First count strict signs. Factor into distinct nonconstant irreducibles and use generic
+coordinates, so that the leading coefficients in the last variable are nonzero constants. Discriminants and
+pairwise resultants are nonzero and have polynomial total degree by the determinant formulas. Inductively, their
+complement has a dense open subset covered by polynomially many connected open regions on each of which their
+signs are fixed, starting in dimension one with the intervals between roots. Over each such region the real roots
+in the last variable have continuous branches in fixed order, by simplicity and the absence of collisions. The
+intervening bands give the required dense open collection in the next dimension. It meets every nonempty strict
+sign condition. To include zeros, take one representative of every realized sign vector. The strict signs of
+$f\pm\delta$ for all tests $f$ at those representatives encode the original signs if $\delta>0$ is smaller than
+every nonzero magnitude there. Constant tests are harmless.
+
+Each class therefore admits at most $N^{O(1)}$ refined classes, whether connected or not. At $k=1$ one tests
+three letters for each index, with the same polynomial cost. After $\log_2N$ doublings there are
+$\exp(O(\log^2(2N)))$ possibilities for the tuple at $N$. The index of $u$ itself is included.
+Using~\eqref{eq:direction} once more, and then taking prefixes for $n\le N<2n$, proves the bound.
+\end{proof}
+
+\section{Separating rays in parameter space}\label{sec:sep}
+
+For a triangle $T$, write $\Delta_n(T)$ for the least angular gap in $E_n$, including the gaps at the edges of
+its sectors. As shape coordinates use two interior angles divided by $\pi$, in the open angle triangle. A very
+small gap forces a small value of one of the determinants of Lemma~\ref{lem:bins}, and for most shapes these
+determinants are not small.
+
+\begin{theorem}\label{thm:sep}
+In the two-dimensional parameter space, outside a set of Hausdorff dimension at most one,
+\[
+-\log\Delta_n(T)\ll_Tn^{2/3}(\log(2n))^{7/3}.
+\]
+On any fixed line in these coordinates with a rational affine equation, outside a set of dimension zero on that
+line,
+\[
+-\log\Delta_n(T)\ll_Tn^{1/2}(\log(2n))^{5/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $d'=2$ for the full space and $d'=1$ on a line. For normalized angles $\alpha,\beta,\gamma$ at
+$1,z_1,z_2$, respectively, the inscribed angle formula gives $z_1=e^{2\pi i\gamma}$ and
+$z_2=e^{-2\pi i\beta}$. On the line they admit a parametrization $z_j=\zeta_j\xi^{b_j}$ by a single unit
+variable $\xi$, with integers $b_j$ and roots of unity $\zeta_j$: choose a rational point on the line and an
+integer tangent vector. Use finitely many arcs to pass between these coordinates and the angle coordinates.
+
+Put $L=\log(2n)$ and $S=L^2$. For all pairs of cuts from the same corner, including the sides, take the
+determinants $f=U$ of Lemma~\ref{lem:bins}. There are at most $\exp(CS)$ candidate functions. To see this, note
+that the regular crossings of a diagonal persist upon perturbing its line, and can be extended to an $n$-word.
+Thus there are at most $C(1+nW(n))$ candidates for its word and endpoint labels. Use Theorem~\ref{thm:vary} and
+form pairs. Omit the functions vanishing identically on the family in question. Every actual positive gap
+$\phi$ gives some remaining function with
+\[
+0<|f|\le Cn^2\phi.
+\]
+This upper comparison is uniform even for triangles approaching degeneracy, in the circumcircle normalization.
+
+The functions are Laurent polynomials with frequencies $O(n)$, with algebraic integer coefficients in a fixed
+cyclotomic field and sum of coefficient moduli $O(n^2)$ under every field embedding. Constants may depend on the
+line. By the field norm every nonzero coefficient has modulus at least $\exp(-CL)$. Clearing Laurent powers and
+applying the one-variable Jensen inequality successively in each variable gives, for normalized torus volume,
+\[
+\int\log|f|\ge-CL,\qquad\int\log^-|f|\le C'L.
+\]
+For the first inequality take the leading coefficient polynomial at each step, using that the integral of
+$\log|z-a|$ on the unit circle is $\log^+|a|$. The second follows from the uniform upper bound.
+
+Set $h=(L/n)^{1/(d'+1)}$ and $T_0=nh=h^{-d'}L$. Partition the argument torus into cubes of side comparable to
+$h$. Each contains an interior point $y$ with $\log|f(y)|\ge-CT_0$, by the last integral bound. In argument
+coordinates consider $g(z)=f(y+zv)$ on a radial segment to the boundary of the cube, with real parameter from
+zero to one. This function extends holomorphically and satisfies $|g(z)|\le e^{CT_0}$ on $|z|\le3$, by the
+frequency bound and $|v|=O(h)$.
+
+If $|g(t)|\le e^{-AT_0S}$ on a subset of $[0,1]$ of length $\delta>0$, choose $m=\lceil C_1T_0\rceil$ ordered
+points $t_i$ of the subset at pairwise distances at least $\delta/(2m)$, by successive deletion. In interpolation
+at zero the sum of the absolute Lagrange weights is at most
+\[
+(4m/\delta)^{m-1}/(m-1)!\le(C_2/\delta)^{m-1}.
+\]
+The contour formula for the remainder on $|z|=3$ gives at most $e^{CT_0}2^{-m}$, since
+$|t_i/(z-t_i)|\le1/2$ for each $i$. Choose $C_1$ sufficiently large to make this less than half the lower bound
+for $|g(0)|$. It follows that $\delta\le C_3e^{-cAS}$ for $A\ge1$ and all sufficiently large $n$. Integrating over
+the rays with normalized radial weight $d't^{d'-1}$ and summing over the cubes gives
+\begin{equation}\label{eq:sublevel}
+\vol\{|f|\le e^{-AT_0S}\}\le C_4e^{-cAS}.
+\end{equation}
+
+For the dimension statement take the bounded rational charts used in Theorem~\ref{thm:vary}, whose changes to
+argument coordinates are bi-Lipschitz on these intervals. Subdivide each full chart interval equally to form
+grids of mesh $\rho\asymp e^{-cAS/(2d')}$. At most $O(e^{-cAS}\rho^{-d'})$ boxes lie wholly in the sublevel set.
+Any other box meeting it meets the zero set of the polynomial obtained by clearing denominators in
+$|f|^2-e^{-2AT_0S}$. This polynomial has degree $D_0=O(n)$ and is nonzero for large $n$ by the integral bound.
+
+In one variable there are $O(D_0)$ root boxes. In two variables $O(D_0/\rho)$ boxes meet a zero on the grid
+lines, by restriction to each line and allowing at most $D_0$ lines contained in the zero set. A box with a zero
+and none on its boundary contains a compact piece of the curve with a point of minimal first coordinate. Remove
+the vertical factors and take the square-free part $P$, necessarily nonconstant if such a box occurs. At such a
+point both $P$ and its derivative in the second variable vanish, by the implicit function theorem. The derivative
+is coprime to $P$ since there is no vertical factor, so B\'ezout's theorem gives at most $O(D_0^2)$ further
+boxes. Vertical factors themselves meet grid lines.
+
+For any $\tau>d'-1$ multiply these box counts by $O(\rho^\tau)$ and by the $\exp(CS)$ candidate functions. For
+sufficiently large $A$ depending on $\tau$ the result is summable over $n$. The set covered infinitely often has
+zero $\tau$-dimensional Hausdorff measure, by the definition of that measure. Outside this
+set,~\eqref{eq:sublevel} and the determinant comparison give $-\log\Delta_n\le AT_0S+O(L)$ eventually. The set
+where no fixed implied constant works is contained in each such exceptional set as $\tau$ decreases to $d'-1$.
+Substitution of $T_0$ proves the bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:dstar}
+For a fixed triangle let $d_*$ be the upper limit of $\log(2+|\log\Delta_n|)/\log n$. Then
+\[
+\limsup_{n\to\infty}\frac{\log(2+P_n+p_T(n))}{\Phi(n)}\le\frac43\sqrt{d_*}.
+\]
+In particular, the right side may be taken to be $\frac43\sqrt{2/3}$ outside a set of dimension at most one, and
+$2\sqrt2/3$ outside a set of dimension zero on each rational affine line.
+\end{corollary}
+
+\begin{proof}
+Assume $d_*<\infty$ and fix $d>d_*$. All positive angles within a list of $E_n$ are between $\Delta_n$ and
+$\pi$, so only $O_T(n^d)$ bins can occur. In the proof of Theorem~\ref{thm:main} this count is the only input
+involving $d$. Run the proof for the singleton family with this value and then let $d\downarrow d_*$.
+Theorem~\ref{thm:sep} gives the two specializations.
+\end{proof}
+
+\section{A local estimate for jumps in order}\label{sec:local}
+
+Here is an independent way of counting the larger jumps. The cuts with a common long prefix are organized in a
+tree, and the total length of the tree pays for the jumps.
+
+At a fixed integer $t\ge2$, consider diagonals of order $t<m\le2t-1$, identifying a diagonal with its reversal
+for this count. Assign each to the narrower of the two gaps of $E_t$ containing its directions at its two ends,
+breaking ties arbitrarily. Orient the diagonal from that end. Let $j(x)$ be the minimum of its jumps to interior
+neighbors at insertion in this orientation, using $m$ if it has no such neighbor.
+
+\begin{proposition}\label{prop:local}
+For each gap $I$ of $E_t$ we have
+\[
+\sum_{x\ \mathrm{assigned\ to}\ I}j(x)\ll_Tt.
+\]
+Consequently, with $1\le r\le t$ and $H_r$ evaluated at horizon $2t-1$,
+\[
+1+P_{2t-1}\ll_T(t/r)(1+P_t)+H_r.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $A$ be the corner of $I$, and $w$ its angular width. We compare all directions using real lifts around $I$.
+The first $t$ crossings of all its rays are the same. Mark the $t$th crossing, placing the developed tile just
+after that crossing in a common plane. For a cut with endpoint $X$ in this development, the reverse gap of $E_t$
+at $X$ gives an interval of directions of width at least $w$ after negation. Every direction in that interval
+gives a line from $X$ backwards through the marked edge, with the same itinerary up to and including that edge,
+because the number of reverse crossings required is $m-t+1\le t$. In particular, for every one of these
+directions the line from the mark to $X$ has the same itinerary after the mark, stopping at $X$.
+
+Subdivide $I$ into four quarters. In each quarter separate the cuts according to a side on which their opposite
+interval extends at least $w/2$ from the cut direction. Each group has a common angular interval of length $w/8$
+immediately beyond the quarter on the chosen side. Write $v$ for the unit vector in its central direction. Order
+the endpoints $X$ in this group by the offsets $\det(v,X-A)$. These offsets span $O_T(tw)$, since $|X-A|\ll_Tt$
+and each original direction is within $O(w)$ of $v$.
+
+Make a tree of all prefixes of the crossing words in this group, with one edge for each additional letter. We
+claim that the total number of edges is $O_T(t)$. Consider two distinct words, with endpoints $X,Y$ and longest
+common prefix of length $q\ge t$. In the common tile after crossing $q$, let $Z$ be the vertex opposite the entry
+edge. Throughout the common angular interval, the two lines to $X$ and $Y$ pass on opposite sides of $Z$,
+allowing equality if one terminates there. This holds because they either take different exits or one terminates
+there. They cannot both terminate there, since the initial vertex and the common word fix that cut.
+
+If $l=m-q>0$ crossings remain for the first word, then $|X-Z|\gg_Tl$. For large $l$ this follows from the flight
+estimate of Lemma~\ref{lem:length}, since the differing exit lies within bounded distance of $Z$. For bounded $l$
+a positive lower bound follows from the minimum altitude. The first differing exit is on an edge incident to $Z$.
+If $|X-Z|$ were less than the minimum altitude, $X$ would be strictly on the $Z$ side of the line opposite $Z$ in
+the tile just entered. The point of entry is also on that side. Therefore the next exit, if any, must again be
+incident to $Z$. Continuing in this way makes termination impossible, since the final vertex opposite an incident
+entry edge is at least the minimum side length from $Z$.
+
+The constant sign of $\det(v',X-Z)$ as $v'$ ranges through the common interval gives
+$|\det(v,X-Z)|\ge|X-Z|\sin(w/16)$. The same holds at $Y$. Since the signs are opposite, the tree distance between
+the two words, namely their two remaining lengths added together, is at most $C_T|\det(v,X-Y)|/w$. Sum this bound
+over consecutive offsets. Connecting the root to the first word and then joining each word to the next covers
+every tree edge, for a total length $O_T(t)$.
+
+Each unit of $\min(j(x),m-t)$ can now be assigned to a distinct tree edge. For every integer $q$ with
+$\max(t,m-j(x))\le q<m$, use the prefix edge at depth $q+1$. In the gap of $E_q$ containing $x$ this cut is the
+first arrival, since both insertion neighbors already belong to $E_q$. Distinct gaps have distinct prefixes of
+length $q+1$ in this sector, by convexity of the strict inequalities for a prescribed word. Thus there is no
+duplication. At most one cut in $I$ can have $j(x)>m-t$, since it must be the first arrival in $I$. This costs at
+most $2t$ more, proving the first assertion. Summing over all gaps and restoring orientations gives the second.
+\end{proof}
+
+\section{Cycles of gaps and long repetitions}\label{sec:cycles}
+
+We give another reduction of the polynomial problem, this time in terms of repeated blocks and cycles with zero
+total shift. Work in a single triangle. For $t\ge8$ put
+\[
+b=\lfloor t/8\rfloor,\qquad G_t=3+P_t.
+\]
+Form a bipartite multigraph with the $G_t$ gaps of $E_t$ on each side. For every oriented cut of order $m$ in
+$(t,t+b]$ draw an edge from its gap to the gap of its reverse. Label this edge by $q=m-t$. Its \emph{shift} from
+left to right is $-q$ and from right to left is $q$. A cycle is called \emph{balanced} when these shifts sum to
+zero.
+
+\begin{proposition}\label{prop:cycle}
+Every subgraph with at least $8G_t$ edges has a balanced simple cycle of length at most
+$2\lceil\log_2(2G_t)\rceil$, or some edge whose word contains a block of length at least $3t/4$ with an even
+period $h\le t/2$ and at least two complete periods. Parallel edges may constitute a cycle of length two.
+\end{proposition}
+
+\begin{proof}
+Let $U$ be the first $t$ crossings determined by a left gap, and $V$ the reversal of the first $t$ crossings
+determined by a right gap. Along their edge,
+\[
+U(i)=V(i-q)\qquad(q<i\le t).
+\]
+Give each vertex copies indexed by $1,\dots,2b$. For every edge join copy $i$ to copy $i-q$ whenever possible.
+This gives at least $b$ edges for each original edge, hence at least twice as many edges as vertices. Repeatedly
+remove vertices of degree at most two. A nonempty graph remains, since deletion of the last vertex would have
+removed strictly fewer than two edges.
+
+From one remaining root the number of walks of length at most $k=\lceil\log_2(2G_t)\rceil$ that never immediately
+retrace an edge, including the empty walk, is at least $1+3(2^k-1)>2G_t$. Two of them end at the same original
+vertex. Delete their common initial segment, then follow one remaining path backwards and the other forwards. In
+projection the resulting nonempty closed walk has no internal immediate retracing, since at a fixed copy each edge
+has at most one lift. A shortest nonempty subwalk between equal projected vertices gives a simple cycle of length
+at most $2k$.
+
+The successive shifts around this cycle have partial sums with range $D\le2b-1$, since they are differences of
+copy indices. If the final sum $s$ is nonzero, put $d=|s|\le D$. For partial sums with minimum $-a$ and maximum
+$c$, all indices $1+a\le i\le t-c$ stay within the words during the walk. The letter comparisons show that the
+starting word has equal letters at $i$ and $i+s$ for all these indices. Thus a block of length $t-D+d$ has period
+$d$. Take $h=d$ for even $d$ and $h=2d$ for odd $d$. Then $h\le t/2$, and $t-D+d\ge2h$ since $4D\le t$. This
+block occurs in every incident cut at that vertex. The comparison is the same starting from a right vertex.
+\end{proof}
+
+Consequently it suffices to delete $O_T(G_t)$ edges at each large $t$ so that neither alternative remains. One
+would then have $G_{t+\lfloor t/8\rfloor}\ll_TG_t$, giving a polynomial bound by iteration. We do not have such a
+deletion estimate.
+
+In a block with an even period $h$ the tile displacement over a period is a direct isometry, since the sequence
+of reflections repeats. If its linear part is the identity and there are two complete periods, the block gives a
+strip of parallel periodic trajectories. To see this, write $D_i$ for the crossed edges, $X_i$ for the crossing
+points, and $v$ for the translation, so $D_{i+h}=D_i+v$. For $1\le i\le h$, the point $X_{i+h}$ lies strictly
+beyond the line of $D_i$, so $v$ points strictly outward at $D_i$. The offsets $\det(v,X_i)$ are monotone,
+possibly constant, along the line. The first and last occurrences of each phase bracket the offset of $X_h$, and
+both occur at open points of translates of the same edge. The line in direction $v$ at this offset therefore
+crosses each $D_i$ for $1\le i\le h$ openly and outwards. This remains true on an open interval of offsets, and
+translation repeats the period.
+
+\subsection*{An example with many cuts per bin}
+The factor $R$ in the opposite-side count of Lemma~\ref{lem:MB} has a geometric source. Consider the right
+isosceles triangle $0\le y\le x\le1$. Its developed mirrors are the lines $x\in\Z$, $y\in\Z$ and $x\pm y\in2\Z$.
+The initial reflections preserve this arrangement, which tiles the plane by the triangle, and crossing edges
+reaches every tile. All lattice points are corners.
+
+Write $v=(3,1)$ and $w_j=jv+(1,0)$. For large $K$, put
+\[
+n=7K-1,\qquad B=\lfloor n/10\rfloor,\qquad r=7.
+\]
+For $\lceil3K/4\rceil\le j\le K$ take
+\[
+A=0,\qquad Q=w_j,\qquad P=w_{j-1},\qquad C=v.
+\]
+A primitive lattice displacement $(X,Y)$ with $X>Y>0$ crosses $X+Y-2$ coordinate mirrors. If $X+Y$ is odd the
+diagonal mirrors contribute $X-1$ further crossings. If $X+Y$ is even they contribute $X-2$ from a point of even
+coordinate sum and $X$ from a point of odd coordinate sum, by counting the even levels of $x\pm y$ strictly
+between the endpoints. The same formulas hold for the negative displacement. Thus $AQ$ has order $7j-1$, and
+$AP$, $QC$ each have order $7j-8$. The short directions $AC$ and $QP$ have orders $3$ and $5$ respectively.
+
+At either end the indicated two neighbors bracket the long ray. Each bounding displacement and the long
+displacement have absolute determinant one. Any intermediate primitive vector would be a positive integer
+combination of them, with order larger than $7j-1$ by the crossing count. This proves adjacency. Applying the
+same test at $j-1$ to the two earlier rays, with the parity appropriate to the starting vertex, shows that all
+three survive the deletion of $\cH_7$. Thus the opposite-side case occurs with $\chi=\eta$ and $QP$ opposite to
+$AC$.
+
+At either end the angular distance to the short mark is $\alpha_j=\arctan(1/(10j+3))$. Every other direction in
+the same list of $E_B$ is separated from the mark by at least $1/(\sqrt{20}(B+1))$, by the integral determinant
+and the bound $\sqrt2(B+1)$ on displacement lengths. This exceeds $2\max_j\alpha_j$ for large $K$. Hence the
+short mark is the nearest endpoint. Up to the finitely many folded sector choices, all these distances occupy a
+bounded number of bins. Yet there are $\gg R$ cuts. This rules out a constant charge per nearest bin in this step,
+even with $W$ bounded. It does not rule out a polynomial count by another argument.
+
+\begin{proposition}\label{prop:iso}
+In the right isosceles triangle let $X(t,H)$ be the number of cuts of order in $(t,t+b]$ whose words contain a
+block of length at least $3t/4$ with an even period $h\le H$ and at least two complete periods. For an absolute
+constant $H_0$ and $H_0\le H\le t/2$,
+\[
+X(t,H)\asymp tH.
+\]
+For $H\le t/100$ there are $\gg H^2$ different pairs of gaps of $E_t$ each carrying $\gg t/H$ such cuts.
+\end{proposition}
+
+\begin{proof}
+Put $F_0(X,Y)=|X|+|Y|+\max(|X|,|Y|)$. Along a cut $A+\lambda w$, $0\le\lambda\le1$, with $w$ a primitive lattice
+vector, every parameter interval of length $s$ contains $sF_0(w)+O(1)$ crossings, by the four mirror families.
+Hence $G_t\asymp t^2$, using for the lower bound the positive density of primitive lattice vectors in a fixed
+open subsector. By monotonicity and this upper bound it suffices to treat $H\le t/100$.
+
+Take a repeated block of length $\ell$ counted in the proposition. The direct isometry over one period has linear
+part a rotation by a multiple of $\pi/2$. If this rotation is nontrivial, the fourth power of the isometry is the identity.
+Four complete periods would then return to the same developed tile, which is impossible by convexity. Thus the
+isometry is a nonzero translation $v=gv_0$, with $g$ a positive integer, $v_0$ a primitive lattice vector and
+$|v|\ll h$.
+
+Write $D_1,\dots,D_\ell$ for the block edges. Both the original line and its translate by $v$ cross
+$D_{h+1},\dots,D_\ell$ openly in order. The same holds throughout the intervening family, by affine interpolation
+on each edge. If $I$ is the open interval of original parameters between crossings $h+1$ and $\ell-h$, every
+segment
+\[
+A+\lambda w+[0,1]v,\qquad\lambda\in I,
+\]
+avoids lattice points. To see this, note that the crossing parameters of $D_{h+1}$ and $D_\ell$ on a translated
+line interpolate from the original ones at $h+1,\ell$ to those at $1,\ell-h$, so the indicated segment stays
+strictly between these crossings, in the regular tiles and open edges. Now
+\[
+|I|=(\ell-2h+O(1))/F_0(w)>1/2
+\]
+for sufficiently large $t$. If $\det(v_0,A+\lambda w)$ were integral anywhere on $I$, the corresponding segment
+would contain a lattice point, by primitivity of $v_0$. Thus $|\det(v_0,w)|<2$, and zero is impossible since $A$
+is integral. For each $v_0$ the two equations with right side $\pm1$ give $O(1+t/|v_0|)$ choices for $w$, since
+solutions differ by multiples of $v_0$. Summing over $|v_0|\ll H$ gives $O(tH)$.
+
+For the lower bound choose primitive $v=(a,c)$ with both entries odd, $H/16\le a\le H/8$ and $a/4<c<a/2$. There
+are $\asymp H^2$ choices, by M\"obius inversion over the odd divisors, with density
+$\frac14\prod_{p>2,\ p\ \mathrm{prime}}(1-p^{-2})$ and error $O(H\log H)$ in the count. Choose $u=(x,y)$ with
+$cx-ay=1$ and $0<x<a$, hence $0\le y<x$. Put $w_j=u+jv$ and $D=2a+c$. From the origin these are primitive cuts
+with odd coordinate sum and order $2x+y+jD-3$. Keep the even $j$ in the required interval of orders. There are
+$\gg t/H$ entries, at least two, since $2D\le H$.
+
+The starting tile is common and the terminal tiles agree up to translations in $2\Z^2$, which preserve the
+labelling, by composition of parallel reflections. The old marks $v,-v$ bound the gaps containing these cuts and
+their reversals, since $|\det(w_j,v)|=1$ and every intermediate primitive vector has order at least
+$F_0(w_j)+D-4$. Different $v$ give distinct left gaps, since $v$ is always the upper endpoint. Two consecutive
+retained cuts have lengths differing by $2D$ and share both the prefix and the suffix of length $t$. Thus the
+prefix letters at $i$ and $i+2D$ agree for $b<i\le t-2D$, by aligning the suffixes. This gives period $2D$
+throughout the common prefix from $b+1$ to $t$, proving the required lower bounds.
+\end{proof}
+
+\section{An interval estimate}\label{sec:interval}
+
+One motivation for a different packing argument is an interval selection lemma in the arXiv version of
+Scheglov's paper \cite[Lemma~4.4]{Sch}, whose bound needs a correction. Let $I_i$ be $N$ disjoint nondegenerate
+intervals in $[0,1]$ whose lengths have ratio at most $L$. Suppose $J_i$ has the same left endpoint as $I_i$ and
+$|J_i|\le m|I_i|$. The proposed bound of $N/(mL)$ pairwise disjoint $J_i$ can fail even if the quotient is
+integral. Take $N=6$, $L=1$, $m=3/2$ and
+\[
+I_i=[12i,12i+10]/100,\qquad J_i=[12i,12i+15]/100,\qquad0\le i\le5.
+\]
+Consecutive $J_i$ overlap in positive length, so at most three are pairwise disjoint, while the quotient is four.
+
+One can always choose at least $\lceil N/(1+\lfloor mL\rfloor)\rceil$ pairwise disjoint $J_i$. Put
+$a=\min|I_i|$. The left endpoints are separated by at least $a$, and each $J_i$ has length at most $mLa$. Select
+the leftmost remaining interval and remove it together with every interval whose left endpoint is at most its
+right endpoint. Each step removes at most $1+\lfloor mL\rfloor$ intervals. Reflection gives the version with
+common right endpoints. Relative to the proposed bound $N/(mL)$, the guaranteed count drops by at most a factor
+of two when $mL\ge1$. The proof of Theorem~\ref{thm:main} does not use this lemma. It relies throughout on the
+angular packing of Sections~\ref{sec:neighbors}--\ref{sec:both}.
+
+\section{Open problems}\label{sec:open}
+
+Theorem~\ref{thm:main} leaves the polynomial question open. We record four places where the argument stops.
+
+\subsection*{1. A linear bound for short jumps}
+Take $B=\lfloor n/5\rfloor$. Is there, for each triangle $T$, a constant $C_T$ with
+\[
+H_B\le C_T\bigl(1+P_{2B}(T)\bigr)
+\]
+for every large $n$? By Lemma~\ref{lem:doubling} and iteration this would give polynomial growth at once. Our
+proof gives no uniform constant in this inequality. It pays for the finest jumps with the determinant count of
+Lemma~\ref{lem:bins}, which costs the factor $n^{d+3}$, and for new bins at each increase of the order threshold,
+which costs the factor $\exp(Cn/B)$ in~\eqref{eq:recurrence}.
+
+\subsection*{2. Deleting edges from the graph of gaps}
+In the graph of Section~\ref{sec:cycles}, can one delete $O_T(G_t)$ edges at each large $t$ so that the remaining
+graph has neither a short balanced cycle nor an edge with a long block of even period? By
+Proposition~\ref{prop:cycle} this would give $G_{t+\lfloor t/8\rfloor}\ll_TG_t$ and hence a polynomial bound.
+In the right isosceles triangle $G_t\asymp t^2$, so the question is trivial there, and
+Proposition~\ref{prop:iso} shows that the cuts admitting a periodic block with period at most $H$, in the range of
+Proposition~\ref{prop:iso}, number $\asymp tH$. For a general
+triangle we do not have such a deletion estimate. The proof of Proposition~\ref{prop:cycle} finds a balanced
+cycle or a long periodic block in every subgraph with $8G_t$ edges, but it gives no bound on the number of edges
+that carry them.
+
+\subsection*{3. Opposite sides with comparable angles}
+The term $WRN_n$ in Lemma~\ref{lem:MB} charges $O(WR)$ cuts to each occupied bin. The right isosceles example of
+Section~\ref{sec:cycles} has $\gg R$ cuts in a bounded number of bins, so a constant charge per nearest bin is
+false in this step. Can the triples on opposite sides with comparable angles be counted in another way, without
+the factor $R$? The proof stops at the exclusion radius $\chi/(WR)$, which is all that Lemma~\ref{lem:exclusion}
+gives on the side toward $QP$. By \cite[Corollary~6]{partI}, a bound $O(RL^{C}(H_r+S_B))$ for these triples would
+remove one factor $R$ from~\eqref{eq:recurrence} and lower the constant $4\sqrt2/3$ obtained after
+Theorem~\ref{thm:main} to $4/3$. It would still not give a polynomial bound.
+
+\subsection*{4. Typical triangles}
+Theorem~\ref{thm:sep} bounds the least gap $\Delta_n(T)$ from below outside a set of Hausdorff dimension at most
+one. Is $p_T(n)$ bounded by a polynomial for every $T$ outside such an exceptional set? The separation enters the
+proof of Theorem~\ref{thm:main} only through the number of occupied bins, as in Corollary~\ref{cor:dstar}, and so
+changes only the constant. By itself it does not bound the number of times a connector is used again.
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak counting-trajectories-in-triangular-billiards-by-angular-scales}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also
+supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of
+Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and
+ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part
+by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. These entities are included in the funding declaration above. Joshua Paik declares no competing interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. Joshua Paik
+proposed the polynomial complexity problem for triangular billiards and supplied the calculations on Scheglov's
+counting argument. Results known before this work are cited where they are used. The relation between the
+language and the generalized diagonals is due to Cassaigne, Hubert and Troubetzkoy~\cite{CHT}. The weakly
+exponential bound for almost every triangle is due to Scheglov~\cite{Sch}, and further families and explicit
+examples are due to Mamsurova~\cite{Mam}. Polynomial growth exponents along subsequences for a topologically
+typical set of triangles are due to Krueger, Nogueira and Troubetzkoy~\cite{KNT}. The uniform bound of
+Theorem~\ref{thm:main}, the count of words over all triangles in Theorem~\ref{thm:vary}, the separation estimate
+of Theorem~\ref{thm:sep} with Corollary~\ref{cor:dstar}, Propositions~\ref{prop:local}, \ref{prop:cycle}
+and~\ref{prop:iso}, the interval estimate of Section~\ref{sec:interval}, and their proofs are new. OpenAI Codex,
+with one hundred AI research and review agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and
+working inside the Brain framework~\cite{BrainFramework}, developed the arguments and wrote the earlier drafts of
+the paper. An independent Codex review checked four key steps of the two papers: the language identity of
+Lemma~\ref{lem:language}, the crossing grid argument of the companion paper~\cite{partI}, the angular determinant
+with the count of occupied bins in Lemma~\ref{lem:bins} and Theorem~\ref{thm:sep}, and the interval estimate of
+Section~\ref{sec:interval}. Claude (Anthropic, Fable) rewrote the exposition. No proof assistant was used. The authors directed and
+authorized the release of this paper, stand behind every mathematical claim, citation and any remaining error,
+and assume full scholarly responsibility.
+
+\begin{thebibliography}{MB2}
+\bibitem[CHT]{CHT} J.~Cassaigne, P.~Hubert and S.~Troubetzkoy, \emph{Complexity and growth for polygonal
+billiards}, Ann. Inst. Fourier (Grenoble) 52 (2002), 835--847.
+\url{https://www.numdam.org/articles/10.5802/aif.1903/}
+\bibitem[KNT]{KNT} T.~Krueger, A.~Nogueira and S.~Troubetzkoy, \emph{On the complexity of polygonal billiards},
+arXiv:2312.04133.
+\bibitem[Mam]{Mam} I.~Mamsurova, \emph{Explicit families and distribution of triangular billiards of weakly
+exponential growth}, arXiv:2606.08358.
+\bibitem[PS]{partI} J.~Paik and Y.~Shmalo, \emph{Crossing grids and the growth of billiard words}, 2026.
+\url{https://github.com/yspennstate/crossing-grids-and-the-growth-of-billiard-words}.
+\bibitem[Sch]{Sch} D.~Scheglov, \emph{Complexity growth of a typical triangular billiard is weakly exponential},
+J. Anal. Math. 142 (2020). \url{https://doi.org/10.1007/s11854-020-0134-3}. The lemma discussed in
+Section~\ref{sec:interval} is Lemma~4.4 on page~12 of the arXiv version, \url{https://arxiv.org/pdf/1208.4679}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}
